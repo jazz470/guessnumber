@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess the Secret Number</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            width: 100px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Guess the Secret Number</h2>
+        <p>Enter a number from 1 to 10</p>
+
+        <input type="number" id="guess" min="1" max="10">
+        <br>
+        <button onclick="checkGuess()">Guess</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+        function checkGuess() {
+            let userGuess = Number(document.getElementById("guess").value);
+            let result = document.getElementById("result");
+
+            if (userGuess === secretNumber) {
+                result.innerHTML = "🎉 Correct!";
+            } 
+            else if (userGuess < secretNumber) {
+                result.innerHTML = "📉 Too Low!";
+            } 
+            else {
+                result.innerHTML = "📈 Too High!";
+            }
+        }
+    </script>
+
+</body>
+</html>
